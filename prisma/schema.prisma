@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Project {
+  id             String    @id @default(uuid())
+  name           String
+  websiteUrl     String?
+  xUrl           String?
+  discordUrl     String?
+  telegramUrl    String?
+  notes          String?
+  mintType       String    @default("FREE") // FREE | PAID | WHITELIST_ONLY
+  status         String    @default("WATCHING") // WATCHING | WL_SECURED | MINTED | SKIP
+  wlDate         DateTime?
+  publicMintDate DateTime?
+  mintPrice      String?
+  totalSupply    String?
+  chain          String?
+
+  wlReminderH1Sent       Boolean @default(false)
+  wlReminderLiveSent     Boolean @default(false)
+  publicReminderH1Sent   Boolean @default(false)
+  publicReminderLiveSent Boolean @default(false)
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
